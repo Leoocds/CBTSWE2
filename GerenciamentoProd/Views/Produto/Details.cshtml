@@ -1,0 +1,28 @@
+@model GerenciamentoProd.Models.Produto
+
+@{
+    ViewData["Title"] = "Detalhes do Produto";
+}
+
+<h2>Detalhes do Produto</h2>
+
+<div>
+    <h4>@Model.Nome</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Descrição</dt>
+        <dd class="col-sm-10">@Model.Descricao</dd>
+
+        <dt class="col-sm-2">Preço</dt>
+        <dd class="col-sm-10">R$ @Model.Preco</dd>
+
+        <dt class="col-sm-2">Quantidade em Estoque</dt>
+        <dd class="col-sm-10">@Model.QntdEstoque</dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Excluir</a>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</div>
